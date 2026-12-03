@@ -148,6 +148,60 @@ export type Database = {
           },
         ]
       }
+      customer_identity_verifications: {
+        Row: {
+          created_at: string
+          customer_id: string
+          id: string
+          ktp_path: string
+          legal_name: string
+          national_id: string
+          review_notes: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+          submitted_at: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          customer_id: string
+          id?: string
+          ktp_path: string
+          legal_name: string
+          national_id: string
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          submitted_at?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          customer_id?: string
+          id?: string
+          ktp_path?: string
+          legal_name?: string
+          national_id?: string
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          submitted_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_identity_verifications_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: true
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       customer_phone_history: {
         Row: {
           created_at: string
@@ -302,6 +356,120 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      driver_applications: {
+        Row: {
+          address: string
+          created_at: string
+          customer_id: string
+          email: string
+          id: string
+          ktp_path: string
+          legal_name: string
+          national_id: string
+          review_notes: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          selfie_path: string
+          sim_expiry: string
+          sim_number: string
+          sim_path: string
+          sim_type: string
+          skck_expiry: string
+          skck_number: string
+          skck_path: string
+          status: string
+          stnk_expiry: string
+          stnk_number: string
+          stnk_path: string
+          submitted_at: string
+          updated_at: string
+          vehicle_make: string
+          vehicle_model: string
+          vehicle_photo_path: string
+          vehicle_plate: string
+          vehicle_type: string
+          vehicle_year: number
+          whatsapp: string
+        }
+        ComputedFields: never
+        Insert: {
+          address: string
+          created_at?: string
+          customer_id: string
+          email: string
+          id?: string
+          ktp_path: string
+          legal_name: string
+          national_id: string
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          selfie_path: string
+          sim_expiry: string
+          sim_number: string
+          sim_path: string
+          sim_type: string
+          skck_expiry: string
+          skck_number: string
+          skck_path: string
+          status?: string
+          stnk_expiry: string
+          stnk_number: string
+          stnk_path: string
+          submitted_at?: string
+          updated_at?: string
+          vehicle_make: string
+          vehicle_model: string
+          vehicle_photo_path: string
+          vehicle_plate: string
+          vehicle_type: string
+          vehicle_year: number
+          whatsapp: string
+        }
+        Update: {
+          address?: string
+          created_at?: string
+          customer_id?: string
+          email?: string
+          id?: string
+          ktp_path?: string
+          legal_name?: string
+          national_id?: string
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          selfie_path?: string
+          sim_expiry?: string
+          sim_number?: string
+          sim_path?: string
+          sim_type?: string
+          skck_expiry?: string
+          skck_number?: string
+          skck_path?: string
+          status?: string
+          stnk_expiry?: string
+          stnk_number?: string
+          stnk_path?: string
+          submitted_at?: string
+          updated_at?: string
+          vehicle_make?: string
+          vehicle_model?: string
+          vehicle_photo_path?: string
+          vehicle_plate?: string
+          vehicle_type?: string
+          vehicle_year?: number
+          whatsapp?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "driver_applications_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: true
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       landing_pages: {
         Row: {

@@ -1,3 +1,4 @@
+import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { requireCustomer, requireSuperAdmin, getAuthUser, serviceClient } from '../_shared/auth.ts';
 import {
   areDriverDocumentsComplete,
@@ -9,12 +10,6 @@ import {
   isValidNationalId,
 } from '../_shared/identity-validation.ts';
 
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-  'Access-Control-Max-Age': '86400',
-};
 const BUCKET = 'identity-documents';
 
 function reply(body: Record<string, unknown>, status = 200) {
@@ -25,7 +20,9 @@ function reply(body: Record<string, unknown>, status = 200) {
 }
 
 function text(value: unknown, maxLength: number): string {
-  return typeof value === 'string' ? value.trim().slice(0, maxLength) : '';
+  if (typeof value !== 'string') return '';
+  const normalized = value.trim();
+  return normalized.length <= maxLength ? normalized : '';
 }
 
 async function fileExists(client: ReturnType<typeof serviceClient>, path: string): Promise<boolean> {
@@ -55,7 +52,11 @@ Deno.serve(async (req) => {
 
   let body: Record<string, unknown>;
   try {
-    body = await req.json();
+    const parsedBody: unknown = await req.json();
+    if (!parsedBody || typeof parsedBody !== 'object' || Array.isArray(parsedBody)) {
+      return reply({ error: 'Permintaan tidak valid.' }, 400);
+    }
+    body = parsedBody as Record<string, unknown>;
   } catch {
     return reply({ error: 'Permintaan tidak valid.' }, 400);
   }
@@ -109,6 +110,7 @@ Deno.serve(async (req) => {
         reviewed_by: null,
         reviewed_at: null,
         submitted_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
       }, { onConflict: 'customer_id' });
       if (error) return reply({ error: 'Pengajuan KTP belum dapat disimpan.' }, 500);
       return reply({ success: true });
@@ -158,7 +160,7 @@ Deno.serve(async (req) => {
       }
       if (body.agree_to_accuracy !== true) return reply({ error: 'Persetujuan kebenaran data wajib diberikan.' }, 400);
 
-      const requestedPaths = body.document_paths && typeof body.document_paths === 'object'
+      const requestedPaths = body.document_paths && typeof body.document_paths === 'object' && !Array.isArray(body.document_paths)
         ? body.document_paths as Record<string, unknown>
         : {};
       const paths = Object.fromEntries(DRIVER_DOCUMENT_KEYS.map((key) => [key, text(requestedPaths[key], 300)])) as Record<typeof DRIVER_DOCUMENT_KEYS[number], string>;
@@ -199,6 +201,7 @@ Deno.serve(async (req) => {
         reviewed_by: null,
         reviewed_at: null,
         submitted_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
       }, { onConflict: 'customer_id' });
       if (error) return reply({ error: 'Pendaftaran driver belum dapat disimpan.' }, 500);
       return reply({ success: true });
@@ -281,6 +284,7 @@ Deno.serve(async (req) => {
           review_notes: status === 'rejected' ? reviewNotes : null,
           reviewed_by: authUser.id,
           reviewed_at: new Date().toISOString(),
+          updated_at: new Date().toISOString(),
         })
         .eq('id', recordId).eq('status', 'pending').select('id').maybeSingle();
       if (error) return reply({ error: 'Keputusan pemeriksaan belum dapat disimpan.' }, 500);

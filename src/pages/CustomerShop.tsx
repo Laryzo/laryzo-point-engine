@@ -713,7 +713,13 @@ const CustomerShop = () => {
             'spend_points_for_order',
             { _order_id: order.id }
           );
-          if (pointsError) throw pointsError;
+          if (pointsError) {
+            if (pointsError.message.includes('full_service_verification_required')) {
+              await supabase.from('orders').delete().eq('id', order.id);
+              throw new Error('Verifikasi KTP Full Service diperlukan sebelum membayar produk fisik dengan poin.');
+            }
+            throw pointsError;
+          }
           if (!pointsSuccess) {
             await supabase.from('orders').delete().eq('id', order.id);
             throw new Error('Poin tidak cukup atau akun diblokir');

@@ -12,6 +12,7 @@ import {
 Deno.test('NIK requires exactly 16 digits', () => {
   if (!isValidNationalId('3173010101900001')) throw new Error('16-digit NIK should be accepted');
   if (isValidNationalId('317301010190001')) throw new Error('15-digit NIK must be rejected');
+  if (isValidNationalId('31730101019000011')) throw new Error('17-digit NIK must be rejected');
   if (isValidNationalId('317301010190000A')) throw new Error('NIK with letters must be rejected');
 });
 
@@ -44,4 +45,6 @@ Deno.test('identity documents are scoped to the signed-in customer folder', () =
   if (!isExpectedCustomerKtpPath('customer-1', ktpPath)) throw new Error('customer KTP path should be accepted');
   if (!isExpectedDriverDocumentPath('customer-1', 'skck', skckPath)) throw new Error('SKCK path should be accepted');
   if (isExpectedCustomerKtpPath('customer-2', ktpPath)) throw new Error('cross-customer path must be rejected');
+  if (isExpectedDriverDocumentPath('customer-2', 'skck', skckPath)) throw new Error('cross-customer driver document must be rejected');
+  if (isExpectedDriverDocumentPath('customer-1', 'skck', skckPath.replace('.pdf', '.exe'))) throw new Error('unexpected document extensions must be rejected');
 });
