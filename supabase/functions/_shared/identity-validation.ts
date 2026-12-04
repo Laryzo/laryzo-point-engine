@@ -43,10 +43,10 @@ function hasVersionedFile(prefix: string, path: unknown): path is string {
   return /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.(jpg|png|webp|pdf)$/i.test(path.slice(prefix.length));
 }
 
-export function isExpectedCustomerKtpPath(customerId: string, path: unknown): path is string {
+export function isExpectedCustomerKtpPath(customerId: string, path: unknown): boolean {
   return hasVersionedFile(expectedCustomerKtpPath(customerId), path);
 }
 
-export function isExpectedDriverDocumentPath(customerId: string, key: DriverDocumentKey, path: unknown): path is string {
+export function isExpectedDriverDocumentPath(customerId: string, key: DriverDocumentKey, path: unknown): boolean {
   return hasVersionedFile(expectedDriverDocumentPath(customerId, key), path);
 }
