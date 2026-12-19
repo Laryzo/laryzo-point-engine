@@ -5,3 +5,4 @@
 - [ ] Integrasi PPOB Digiflazz (backend + tampilan) — perlu konfirmasi kredensial Digiflazz & VPS proxy IP Indonesia
 - [x] Verifikasi KTP Full Service dan pendaftaran driver wajib login — tabel privat, bucket privat, pemeriksaan Super Admin, penjagaan belanja poin, dan fungsi server sudah dipasang
 - [ ] Uji pengajuan sampai keputusan pemeriksa dengan akun/dokumen uji — menunggu lingkungan uji terpisah agar data KTP dan berkas dummy tidak masuk database produksi
+- [ ] Dashboard driver dan penerimaan order (antar toko/resto + perjalanan penumpang) — sedang dibangun; skema inti penugasan sudah diterapkan

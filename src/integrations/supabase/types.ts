@@ -471,6 +471,36 @@ export type Database = {
           },
         ]
       }
+      driver_presence: {
+        Row: {
+          customer_id: string
+          last_seen_at: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          customer_id: string
+          last_seen_at?: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          customer_id?: string
+          last_seen_at?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "driver_presence_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: true
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       landing_pages: {
         Row: {
           created_at: string
@@ -800,6 +830,8 @@ export type Database = {
           digiflazz_message: string | null
           digiflazz_sn: string | null
           digiflazz_status: string | null
+          driver_assigned_at: string | null
+          driver_customer_id: string | null
           estimated_distance_km: number | null
           estimated_shipping_cost: number | null
           id: string
@@ -839,6 +871,8 @@ export type Database = {
           digiflazz_message?: string | null
           digiflazz_sn?: string | null
           digiflazz_status?: string | null
+          driver_assigned_at?: string | null
+          driver_customer_id?: string | null
           estimated_distance_km?: number | null
           estimated_shipping_cost?: number | null
           id?: string
@@ -877,6 +911,8 @@ export type Database = {
           digiflazz_message?: string | null
           digiflazz_sn?: string | null
           digiflazz_status?: string | null
+          driver_assigned_at?: string | null
+          driver_customer_id?: string | null
           estimated_distance_km?: number | null
           estimated_shipping_cost?: number | null
           id?: string
@@ -905,6 +941,13 @@ export type Database = {
           {
             foreignKeyName: "orders_customer_id_fkey"
             columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orders_driver_customer_id_fkey"
+            columns: ["driver_customer_id"]
             isOneToOne: false
             referencedRelation: "customers"
             referencedColumns: ["id"]
@@ -1513,6 +1556,10 @@ export type Database = {
       }
     }
     Functions: {
+      assign_order_to_driver: {
+        Args: { _driver_customer_id: string; _order_id: string }
+        Returns: Json
+      }
       create_customer_with_bfs_slot: {
         Args: { _email?: string; _name: string; _whatsapp?: string }
         Returns: {
@@ -1617,6 +1664,14 @@ export type Database = {
       }
       refund_points_for_order: { Args: { _order_id: string }; Returns: boolean }
       spend_points_for_order: { Args: { _order_id: string }; Returns: boolean }
+      update_driver_order_status: {
+        Args: {
+          _driver_customer_id: string
+          _new_status: string
+          _order_id: string
+        }
+        Returns: Json
+      }
     }
     Enums: {
       admin_role: "admin" | "super_admin"
