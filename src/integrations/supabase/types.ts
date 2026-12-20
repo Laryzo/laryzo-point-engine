@@ -501,6 +501,82 @@ export type Database = {
           },
         ]
       }
+      driver_trips: {
+        Row: {
+          accepted_at: string | null
+          completed_at: string | null
+          customer_id: string
+          destination_address: string
+          destination_latitude: number
+          destination_longitude: number
+          driver_customer_id: string | null
+          id: string
+          notes: string | null
+          passenger_count: number
+          picked_up_at: string | null
+          pickup_address: string
+          pickup_latitude: number
+          pickup_longitude: number
+          requested_at: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_at?: string | null
+          completed_at?: string | null
+          customer_id: string
+          destination_address: string
+          destination_latitude: number
+          destination_longitude: number
+          driver_customer_id?: string | null
+          id?: string
+          notes?: string | null
+          passenger_count?: number
+          picked_up_at?: string | null
+          pickup_address: string
+          pickup_latitude: number
+          pickup_longitude: number
+          requested_at?: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          accepted_at?: string | null
+          completed_at?: string | null
+          customer_id?: string
+          destination_address?: string
+          destination_latitude?: number
+          destination_longitude?: number
+          driver_customer_id?: string | null
+          id?: string
+          notes?: string | null
+          passenger_count?: number
+          picked_up_at?: string | null
+          pickup_address?: string
+          pickup_latitude?: number
+          pickup_longitude?: number
+          requested_at?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "driver_trips_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "driver_trips_driver_customer_id_fkey"
+            columns: ["driver_customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       landing_pages: {
         Row: {
           created_at: string
@@ -1560,6 +1636,10 @@ export type Database = {
         Args: { _driver_customer_id: string; _order_id: string }
         Returns: Json
       }
+      assign_trip_to_driver: {
+        Args: { _driver_customer_id: string; _trip_id: string }
+        Returns: Json
+      }
       create_customer_with_bfs_slot: {
         Args: { _email?: string; _name: string; _whatsapp?: string }
         Returns: {
@@ -1669,6 +1749,14 @@ export type Database = {
           _driver_customer_id: string
           _new_status: string
           _order_id: string
+        }
+        Returns: Json
+      }
+      update_driver_trip_status: {
+        Args: {
+          _driver_customer_id: string
+          _new_status: string
+          _trip_id: string
         }
         Returns: Json
       }

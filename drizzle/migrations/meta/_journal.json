@@ -43,6 +43,13 @@
       "when": 1797679345828,
       "tag": "0005_driver_order_dispatch_core",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797742631751,
+      "tag": "0006_driver_passenger_trip_dispatch",
+      "breakpoints": true
     }
   ]
 }
